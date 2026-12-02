@@ -1,71 +1,64 @@
 <div align="center">
 
-# 👋 Hi, I'm RivaExits
+# RivaExits0
 
-### Reverse Engineering · Binary Analysis · MCP Tooling
+**Reverse engineering · Binary analysis · MCP tooling**
 
 [![GitHub followers](https://img.shields.io/github/followers/RivaExits0?style=social)](https://github.com/RivaExits0)
 [![GitHub stars](https://img.shields.io/github/stars/RivaExits0?style=social)](https://github.com/RivaExits0)
 
-</div>
-
----
-
-## 🧑‍💻 About Me
-
-I build **open-source MCP (Model Context Protocol) servers** for reverse
-engineering, binary analysis, emulation, crash dump inspection and game
-modding. All tools are **read-only and static-analysis first** — no code is
-executed, injected or modified.
-
-- 🔭 Currently shipping **v0.1.1** of the RivaExits0 toolkit
-- 🌱 Focused on PE / ELF / APK / Mach-O analysis
-- 🛠️ Languages: Python, Rust, C/C++
-- 📫 Reach me via GitHub issues
-
----
-
-## 🚀 Featured Projects
-
-| Project | Description | Stack |
-|---------|-------------|-------|
-| [**forge-mcp**](https://github.com/RivaExits0/forge-mcp) | Game modding toolkit — hex editing, PE/APK analysis, Unity/Unreal assets, tables, archives, patches | Python |
-| [**emu-mcp**](https://github.com/RivaExits0/emu-mcp) | Isolated function emulation (Unicorn) — SysV, Microsoft x64, AAPCS calling conventions, hooks, tracing, AVX support | Python |
-| [**henry-mcp**](https://github.com/RivaExits0/henry-mcp) | Static compatibility analysis — EXE+DLL, APK+Kotlin, APK+ELF `.so`, JNI symbols, binary manifests | Python |
-| [**crash-mcp**](https://github.com/RivaExits0/crash-mcp) | Crash dump analysis — ELF core + Windows minidump, gdb backtraces, disassembly | Python |
-| [**patchlens**](https://github.com/RivaExits0/patchlens) | Binary diffing — function-level matching, similarity, signatures, MCP server | Rust |
-
-> All five projects ship **v0.1.1** releases with CI on Linux, Windows and macOS.
-
----
-
-## 🛠 Tech Stack
-
-![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![Rust](https://img.shields.io/badge/Rust-000000?style=for-the-badge&logo=rust&logoColor=white)
-![C](https://img.shields.io/badge/C-00599C?style=for-the-badge&logo=c&logoColor=white)
-![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=for-the-badge&logo=github-actions&logoColor=white)
-
----
-
-## 📊 GitHub Stats
-
-<div align="center">
-
-![RivaExits0's GitHub stats](https://github-readme-stats.vercel.app/api?username=RivaExits0&show_icons=true&theme=tokyonight&hide_border=true)
-![Top Languages](https://github-readme-stats.vercel.app/api/top-langs/?username=RivaExits0&layout=compact&theme=tokyonight&hide_border=true)
+Open-source [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) servers for inspecting binaries, understanding compatibility, debugging crashes, and supporting game-modding workflows.
 
 </div>
 
----
+## Focus
 
-## 🤝 Connect
+I build tools that make reverse-engineering workflows easier to inspect from an MCP client. The projects below are currently centered on PE, ELF, APK, Mach-O, and related native artifacts. Most analysis paths are static and read-only; **forge-mcp** also exposes explicit edit, patch, rebuild, export, and undo workflows for game assets.
 
-- 💬 Open an issue on any of the repos above
-- ⭐ Star the projects if you find them useful
+## Projects
 
-<div align="center">
+### Game modding and artifact workflows
 
-*"Static analysis first — never execute, inject or modify."*
+- [**forge-mcp**](https://github.com/RivaExits0/forge-mcp) — A Python MCP server for game workspaces and modding helpers across hex data, PE/APK files, Unity/Unreal assets, tables, archives, and patches. Its MCP surface includes `open_game`, `inspect`, `search`, `edit`, `patch_code`, `rebuild`, `validate`, `export`, `diagnose`, and `undo`.
 
-</div>
+### Emulation and compatibility analysis
+
+- [**emu-mcp**](https://github.com/RivaExits0/emu-mcp) — Isolated function emulation with Unicorn. Load ELF/PE/Mach-O binaries, run a function with bounded execution, trace addresses and memory access, inspect or write emulated memory, stub calls, and reset the session through `emu_load`, `emu_run`, `emu_trace`, `emu_read_mem`, `emu_write_mem`, `emu_hook_call`, and `emu_reset`.
+
+- [**henry-mcp**](https://github.com/RivaExits0/henry-mcp) — Evidence-backed static compatibility analysis for EXE/DLL, APK/Kotlin, APK/ELF `.so`, and related module pairs. It provides `henry_inspect_file`, `henry_analyze_pair`, `henry_predict_failure_scenarios`, `henry_explain_finding`, and `henry_reset` without executing, injecting, or modifying the analyzed files.
+
+### Crash and binary-diff analysis
+
+- [**crash-mcp**](https://github.com/RivaExits0/crash-mcp) — A Python MCP server for ELF core dumps and Windows minidumps. Load a dump, inspect its summary and threads, retrieve stacks, disassemble around an address, and compare dumps with `crash_load`, `crash_summary`, `crash_threads`, `crash_stack`, `crash_disassemble`, and `crash_compare`.
+
+- [**patchlens**](https://github.com/RivaExits0/patchlens) — A Rust CLI and MCP server for static PE64 binary diffing and signature analysis. Its five MCP tools—`diff_builds`, `check_signatures`, `explain_change`, `export_offsets`, and `ci_report`—cover function-level changes, signature checks and suggestions, disassembly explanations, offset exports, and SARIF/JSON CI reports.
+
+## Install and verify
+
+Each project documents a stdio MCP setup for Claude Desktop and other MCP clients. The Python servers require Python 3.10+ (forge-mcp requires Python 3.11+); patchlens requires Rust 1.88+.
+
+| Project | Install from GitHub | Test command |
+| --- | --- | --- |
+| [forge-mcp](https://github.com/RivaExits0/forge-mcp) | `pip install "forge-mcp[full] @ git+https://github.com/RivaExits0/forge-mcp.git@v0.1.1"` | `pytest -q` |
+| [emu-mcp](https://github.com/RivaExits0/emu-mcp) | `pip install "emu-mcp @ git+https://github.com/RivaExits0/emu-mcp.git@v0.1.1"` | `pytest -q` or `make test` |
+| [henry-mcp](https://github.com/RivaExits0/henry-mcp) | `pip install "henry-mcp @ git+https://github.com/RivaExits0/henry-mcp.git@v0.1.1"` | `pytest -q` |
+| [crash-mcp](https://github.com/RivaExits0/crash-mcp) | `pip install "crash-mcp @ git+https://github.com/RivaExits0/crash-mcp.git@v0.1.1"` | `make test` |
+| [patchlens](https://github.com/RivaExits0/patchlens) | `cargo install --path crates/patchlens-mcp` | `cargo test --workspace` |
+
+The Python servers expose console entry points such as `forge-mcp`, `emu-mcp`, `henry-mcp`, and `crash-mcp`; patchlens provides both `patchlens` and `patchlens-mcp` binaries. See each repository for optional system dependencies and platform-specific details.
+
+## Technology
+
+- **Python:** MCP servers, binary/file format inspection, emulation and crash analysis
+- **Rust:** PE64 parsing, function matching, signature analysis, CLI and MCP server components
+- **Core libraries and tools:** Unicorn, LIEF, Capstone, `pefile`, `pyelftools`, `minidump`, `rmcp`, and pytest-based test suites
+- **Transport:** MCP over stdio
+
+## Contributing and contact
+
+Issues, focused bug reports, documentation improvements, and small, well-scoped pull requests are welcome in the relevant repository. Please include the project name, platform, input format, reproduction steps, and the smallest useful sample or fixture when sharing a problem.
+
+- Open an issue in the [repository that owns the component](https://github.com/RivaExits0)
+- Browse all public work on the [RivaExits0 GitHub profile](https://github.com/RivaExits0)
+
+> Static analysis first where applicable: inspect evidence, state limitations, and avoid treating an analysis result as a runtime guarantee.
