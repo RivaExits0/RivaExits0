@@ -6,7 +6,7 @@
 
 I build practical tools for understanding binaries, crash artifacts, Android packages, and game-mod workflows.
 
-[Repositories](https://github.com/RivaExits0?tab=repositories) · [Issues](https://github.com/RivaExits0?tab=repositories)
+[Repositories](https://github.com/RivaExits0?tab=repositories) · [Issues](https://github.com/RivaExits0?tab=issues)
 
 </div>
 
