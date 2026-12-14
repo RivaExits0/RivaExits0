@@ -2,65 +2,47 @@
 
 # RivaExits0
 
-**Reverse engineering · Binary analysis · Native tooling · MCP servers**
+**Reverse engineering · Binary analysis · Native tooling · MCP**
 
-[![GitHub followers](https://img.shields.io/github/followers/RivaExits0?style=social)](https://github.com/RivaExits0)
-[![GitHub stars](https://img.shields.io/github/stars/RivaExits0?style=social)](https://github.com/RivaExits0)
+I build practical tools for understanding binaries, crash artifacts, Android packages, and game-mod workflows.
 
-Building practical, evidence-driven tools for understanding native binaries, crash artifacts, Android packages, and game-mod workflows.
+[Repositories](https://github.com/RivaExits0?tab=repositories) · [Issues](https://github.com/RivaExits0?tab=repositories)
 
 </div>
 
-## About
+## About me
 
-I build open-source developer tools around the [Model Context Protocol (MCP)](https://modelcontextprotocol.io/), reverse engineering, binary analysis, emulation, crash investigation, and Android/game artifact workflows.
+I’m an independent developer focused on reverse engineering, native software, binary formats, emulation, and developer tooling. I enjoy turning difficult low-level workflows into clear, inspectable tools that can be used from the command line or through the Model Context Protocol.
 
-The projects are designed to make difficult native-artifact workflows inspectable from an MCP client while keeping analysis bounded, explicit, and reproducible. Static analysis is preferred wherever possible; mutation and rebuild operations are exposed as separate, deliberate workflows.
+My work is mostly centered on Rust and Python, with a strong preference for evidence-based analysis, bounded execution, reproducible results, and clear failure modes.
+
+## What I’m building
+
+- **Binary analysis:** PE, ELF, APK, DEX, AXML, native libraries, signatures, and function-level changes.
+- **Crash investigation:** ELF core dumps, minidumps, threads, stacks, disassembly, and comparisons.
+- **Emulation:** Controlled function execution, tracing, memory inspection, and hooks.
+- **Game and Android workflows:** Artifact inspection, patching, resources, archives, rebuilds, and compatibility checks.
+- **MCP tooling:** Small, composable servers that make low-level analysis accessible from MCP clients.
 
 ## Featured projects
 
-| Project | What it does | Stack |
-| --- | --- | --- |
-| [**RV-Tools**](https://github.com/RivaExits0/RV-Tools) | Native Rust toolkit for APK, DEX, AXML, resources, smali, decompilation, signing, verification, and MCP workflows. | Rust |
-| [**forge-mcp**](https://github.com/RivaExits0/forge-mcp) | Game workspace and artifact workflows for archives, APKs, PE files, tables, patches, and rebuild/export operations. | Python · MCP |
-| [**emu-mcp**](https://github.com/RivaExits0/emu-mcp) | Bounded function emulation, tracing, memory inspection, and controlled hooks for ELF, PE, and Mach-O binaries. | Python · Unicorn · LIEF |
-| [**henry-mcp**](https://github.com/RivaExits0/henry-mcp) | Evidence-backed compatibility analysis for EXE/DLL, APK, and APK native-library pairs. | Python · MCP |
-| [**crash-mcp**](https://github.com/RivaExits0/crash-mcp) | Inspection of ELF core dumps and Windows minidumps, including threads, stacks, disassembly, and crash comparison. | Python · MCP |
-| [**patchlens**](https://github.com/RivaExits0/patchlens) | Function-level PE64 diffing, signature validation, change explanations, offset export, and SARIF/JSON reporting. | Rust · MCP |
+- [**RV-Tools**](https://github.com/RivaExits0/RV-Tools) — Native Rust toolkit for APK, DEX, AXML, resources, smali, signing, verification, and MCP workflows.
+- [**forge-mcp**](https://github.com/RivaExits0/forge-mcp) — Game workspace and artifact tooling for archives, APKs, PE files, patches, and rebuild workflows.
+- [**emu-mcp**](https://github.com/RivaExits0/emu-mcp) — Bounded native-function emulation with tracing, memory access, and controlled hooks.
+- [**henry-mcp**](https://github.com/RivaExits0/henry-mcp) — Compatibility analysis for EXE/DLL, APK, and native-library pairs.
+- [**crash-mcp**](https://github.com/RivaExits0/crash-mcp) — Crash-dump inspection for ELF cores and Windows minidumps.
+- [**patchlens**](https://github.com/RivaExits0/patchlens) — PE64 diffing, signature analysis, change explanations, and CI reports.
 
-## Engineering principles
+## Principles
 
-- **Evidence first:** distinguish observed facts, inferred findings, and runtime limitations.
-- **Bounded execution:** keep emulation, parsing, memory access, and resource extraction within explicit limits.
-- **Read-only by default:** analysis should not modify the input artifact.
-- **Native implementations:** prefer project-owned Rust/Python implementations over opaque external subprocess chains where practical.
-- **Reproducible workflows:** expose CLI and stdio MCP entry points that can be tested with real artifacts.
-- **Clear failure modes:** invalid, truncated, unsupported, or unavailable inputs should produce controlled errors.
+- Evidence before assumptions.
+- Read-only analysis by default.
+- Explicit limits for parsing and execution.
+- Native, reproducible, and testable implementations.
+- Honest reporting of uncertainty and environmental limitations.
 
-## Quick start
+## Tech
 
-Each repository contains its own setup instructions and MCP client configuration. The Python servers generally require Python 3.10+; `forge-mcp` requires Python 3.11+. Rust projects document their required toolchain versions.
+`Rust` · `Python` · `MCP` · `Unicorn` · `LIEF` · `Capstone` · `PE` · `ELF` · `APK` · `DEX` · `SARIF`
 
-| Project | Install | Verify |
-| --- | --- | --- |
-| [forge-mcp](https://github.com/RivaExits0/forge-mcp) | `pip install "forge-mcp[full] @ git+https://github.com/RivaExits0/forge-mcp.git@v0.1.1"` | `pytest -q` |
-| [emu-mcp](https://github.com/RivaExits0/emu-mcp) | `pip install "emu-mcp @ git+https://github.com/RivaExits0/emu-mcp.git@v0.1.1"` | `pytest -q` |
-| [henry-mcp](https://github.com/RivaExits0/henry-mcp) | `pip install "henry-mcp @ git+https://github.com/RivaExits0/henry-mcp.git@v0.1.1"` | `pytest -q` |
-| [crash-mcp](https://github.com/RivaExits0/crash-mcp) | `pip install "crash-mcp @ git+https://github.com/RivaExits0/crash-mcp.git@v0.1.1"` | `pytest -q` |
-| [patchlens](https://github.com/RivaExits0/patchlens) | `cargo install --path crates/patchlens-mcp` | `cargo test --workspace` |
-| [RV-Tools](https://github.com/RivaExits0/RV-Tools) | `cargo build --release` | `cargo test --all-targets` |
-
-Python projects expose console commands such as `forge-mcp`, `emu-mcp`, `henry-mcp`, and `crash-mcp`. Rust projects provide native CLI/MCP binaries. See each repository for optional platform tools and artifact-specific dependencies.
-
-## Tooling
-
-`Rust` · `Python` · `MCP` · `Unicorn` · `LIEF` · `Capstone` · `pyelftools` · `minidump` · `PE/ELF/APK/DEX/AXML` · `SARIF` · `pytest`
-
-## Contributing
-
-Focused bug reports, documentation improvements, reproducible fixtures, and small well-scoped pull requests are welcome. Please include the project name, platform, input format, reproduction steps, and the smallest useful sample when reporting an issue.
-
-- [Browse the repositories](https://github.com/RivaExits0?tab=repositories)
-- [Open an issue in the relevant repository](https://github.com/RivaExits0?tab=repositories)
-
-> Static analysis is not automatically a runtime guarantee. Inspect the evidence, state the limitations, and validate important conclusions with a real artifact whenever possible.
+If you’re interested in reverse engineering, binary tooling, emulation, or MCP, feel free to explore the repositories and open an issue with a reproducible example.
